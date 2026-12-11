@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>La Vitrina de Álvaro</title>
+  <meta name="description" content="Los logros de Steam de Álvaro: juegos completados, por completar y favoritos.">
+  <meta name="theme-color" content="#0b0d17">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Vitrina">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#/">
+      <img src="icons/icon-192.png" alt="" width="34" height="34">
+      <span>La Vitrina <em>de Álvaro</em></span>
+    </a>
+    <nav class="tabs" aria-label="Secciones">
+      <a href="#/" data-tab="vitrina">Vitrina</a>
+      <a href="#/actividad" data-tab="actividad">Actividad</a>
+      <a href="#/estadisticas" data-tab="estadisticas">Estadísticas</a>
+    </nav>
+    <div class="sync" id="sync" title="Última sincronización con Steam"></div>
+  </header>
+
+  <main id="app" tabindex="-1">
+    <div class="loading"><div class="spinner"></div>Cargando la vitrina…</div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Secciones">
+    <a href="#/" data-tab="vitrina"><svg viewBox="0 0 24 24"><path d="M7 4h10v3a5 5 0 0 1-10 0zM5 5H3v1a4 4 0 0 0 4 4M19 5h2v1a4 4 0 0 1-4 4M12 12v4m-4 4h8l-1-4H9z"/></svg>Vitrina</a>
+    <a href="#/actividad" data-tab="actividad"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Actividad</a>
+    <a href="#/estadisticas" data-tab="estadisticas"><svg viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg>Stats</a>
+  </nav>
+
+  <dialog id="modal" class="modal"><div class="modal-body" id="modal-body"></div></dialog>
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
