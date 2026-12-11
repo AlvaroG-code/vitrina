@@ -1,0 +1,19 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "Miami Zero",
+   "tag": "EXPANSIÓN GRATIS",
+   "ids": [
+    "ACH_26",
+    "ACH_27",
+    "ACH_28",
+    "ACH_29",
+    "ACH_30",
+    "ACH_31",
+    "ACH_32",
+    "ACH_33"
+   ]
+  }
+ ]
+}

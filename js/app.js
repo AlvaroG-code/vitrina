@@ -315,7 +315,7 @@ function groupAchievements(ach, dlc) {
   const groups = dlc.groups.map((gr) => {
     const items = list.filter((a) => gr.ids.includes(a.id));
     items.forEach((a) => used.add(a.id));
-    return { name: gr.name, isDlc: true, items };
+    return { name: gr.name, isDlc: true, tag: gr.tag || 'DLC', items };
   });
   return [{ name: dlc.baseName || 'Juego base', items: list.filter((a) => !used.has(a.id)) }, ...groups].filter((g) => g.items.length);
 }
@@ -362,7 +362,7 @@ async function openGame(appid, tab = 'logros') {
         .sort((a, b) => (b.time ? 1 : 0) - (a.time ? 1 : 0) || (a.time && b.time ? b.time - a.time : (b.global || 0) - (a.global || 0)));
       const p = gr.items.length ? (got / gr.items.length) * 100 : 0;
       return `<details class="group" ${i === 0 || groups.length < 4 ? 'open' : ''}><summary>
-        <h4>${gr.isDlc ? '<span class="tag-dlc">DLC</span>' : ''}${esc(gr.name)}</h4><small>${got}/${gr.items.length}</small>
+        <h4>${gr.isDlc ? `<span class="tag-dlc">${esc(gr.tag)}</span>` : ''}${esc(gr.name)}</h4><small>${got}/${gr.items.length}</small>
         <div class="bar ${got === gr.items.length ? 'gold' : ''}"><i style="width:${p}%"></i></div></summary>
         <ul class="ach-list">${items.map(achRow).join('') || '<li class="ach"><div></div><p>Nada en este filtro.</p></li>'}</ul></details>`;
     }).join('');

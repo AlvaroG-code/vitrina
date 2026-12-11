@@ -1,0 +1,18 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "La corrupción del poder",
+   "ids": [
+    "UNLOCKFIVERELICSPC",
+    "UNLOCKTWOTOWNHALLSPC",
+    "CHALLENGEONEPC",
+    "CHALLENGETWOPC",
+    "ARCHLEPRECHAUN",
+    "CHALLENGEMINIMALIST",
+    "CHALLENGEMINIMALISTPLUS",
+    "CHALLENGEMINIMALISTPLUSPLUS"
+   ]
+  }
+ ]
+}

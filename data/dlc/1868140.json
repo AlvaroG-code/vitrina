@@ -1,0 +1,23 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "In the Jungle",
+   "ids": [
+    "Achievement_14230001",
+    "Achievement_14230003",
+    "Achievement_14230004",
+    "Achievement_14230005",
+    "Achievement_14230006",
+    "Achievement_14230007",
+    "Achievement_14230008",
+    "Achievement_14230009",
+    "Achievement_14230010",
+    "Achievement_14230011",
+    "Achievement_14230012",
+    "Achievement_14230013",
+    "Achievement_14230014"
+   ]
+  }
+ ]
+}

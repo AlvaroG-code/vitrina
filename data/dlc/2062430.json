@@ -1,0 +1,29 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "Risen Ballbylon",
+   "ids": [
+    "complete_sewers",
+    "complete_sewers30",
+    "complete_alleys",
+    "complete_alleys30",
+    "complete_castle",
+    "complete_castle30",
+    "complete_spire",
+    "complete_spire30",
+    "complete_graveyard30",
+    "complete_snowy30",
+    "complete_desert30",
+    "complete_shroom30",
+    "complete_savanna30",
+    "complete_fiery30",
+    "complete_heaven30",
+    "complete_void30",
+    "1000_crystals",
+    "complete_dlc_encyclopedia",
+    "complete_dlc"
+   ]
+  }
+ ]
+}
