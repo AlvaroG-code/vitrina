@@ -68,7 +68,7 @@ async function load() {
   const inCompl = new Set(c.completados || []);
 
   const auto = Object.values(G).filter((g) => g.total > 0 && g.unlocked === g.total && !inCompl.has(g.appid));
-  const completados = [...(c.completados || []).map(get), ...auto.map((g) => ({ ...g, _auto: true }))];
+  const completados = [...(c.completados || []).map(get).map((g) => (g.total > g.unlocked ? { ...g, _missing: g.total - g.unlocked } : g)),...auto.map((g) => ({ ...g, _auto: true }))];
   const doneIds = new Set(completados.map((g) => g.appid));
   const twoWeeks = Date.now() / 1000 - 14 * 86400;
   const encursoIds = new Set([
@@ -112,6 +112,7 @@ function card(g, i) {
   if (done) badges += `<span class="badge gold">100%</span>`;
   else if (live) badges += `<span class="badge live">Jugando</span>`;
   if (g._auto) badges += `<span class="badge warn" title="Lo has completado pero no está en la colección COMPLETADOS">Muévelo a COMPLETADOS</span>`;
+  if (g._missing) badges += `<span class="badge warn" style="top:10px" title="Está en COMPLETADOS pero le faltan logros (p. ej. de un DLC o una actualización)">Faltan ${g._missing}</span>`;
   if (D.guides.has(g.appid)) badges += `<span class="badge right" title="Tiene guía">📖</span>`;
   return `<a class="card ${done ? 'done' : ''}" href="#/juego/${g.appid}" style="animation-delay:${Math.min(i, 20) * 25}ms">
     ${cover(g)}${badges}
@@ -298,6 +299,10 @@ function bindTips() {
 async function loadGame(appid) {
   if (achCache.has(appid)) return achCache.get(appid);
   const ach = await getJson(`data/achievements/${appid}.json`).catch(() => null);
+  if (ach) { // sin prototipo: hay logros con id "constructor", "toString"...
+    ach.player = Object.assign(Object.create(null), ach.player);
+    ach.global = Object.assign(Object.create(null), ach.global);
+  }
   const dlc = D.dlc.has(appid) ? await getJson(`data/dlc/${appid}.json`).catch(() => null) : null;
   const res = { ach, dlc };
   achCache.set(appid, res);

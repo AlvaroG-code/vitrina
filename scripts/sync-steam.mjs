@@ -121,7 +121,7 @@ async function main() {
           id: a.name, name: a.displayName, desc: a.description || '', hidden: !!a.hidden,
           icon: a.icon, icongray: a.icongray,
         }));
-        if (s.game.gameName && g.name.startsWith('App ')) g.name = s.game.gameName;
+        if (s.game.gameName && g.name.startsWith('App ') && !g.storeName) g.name = s.game.gameName;
       } else schema = schema || [];
     }
 
@@ -137,11 +137,14 @@ async function main() {
       for (const a of pa?.playerstats?.achievements || []) if (a.achieved) player[a.apiname] = a.unlocktime;
     }
 
-    if ((!g.header || g.name.startsWith('App ')) && storeCalls < 60) {
+    // Tienda: imagen de cabecera y nombre real (el del esquema puede ser un nombre interno, p. ej. "Texas")
+    if ((!g.header || (!g.owned && !g.storeName)) && storeCalls < 150) {
       storeCalls++;
       const si = await storeInfo(appid);
-      if (si) { g.header = si.header; if (g.name.startsWith('App ')) g.name = si.name; }
+      if (si) { g.header = si.header; g.storeName = si.name; }
+      await sleep(400);
     }
+    if (!g.owned && g.storeName) g.name = g.storeName;
 
     await writeJson(file, { appid, name: g.name, schema, global: global || {}, player });
   });
@@ -151,6 +154,9 @@ async function main() {
   for (const f of await readdir(ACH_DIR)) {
     const a = await readJson(join(ACH_DIR, f), null);
     if (!a || !games[a.appid]) continue;
+    // Sin prototipo: hay juegos con logros llamados "constructor", "toString"...
+    a.player = Object.assign(Object.create(null), a.player);
+    a.global = Object.assign(Object.create(null), a.global);
     const g = games[a.appid];
     const total = a.schema.length;
     const times = Object.values(a.player);
