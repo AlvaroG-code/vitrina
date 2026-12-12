@@ -55,7 +55,15 @@ def leer_colecciones() -> dict:
 
 
 def git(*args: str) -> subprocess.CompletedProcess:
-    return subprocess.run(["git", *args], cwd=REPO, capture_output=True, text=True)
+    # CREATE_NO_WINDOW: la tarea programada corre con pythonw, y sin esto cada git abre una consola
+    # que roba el foco (saca de los juegos a pantalla completa).
+    return subprocess.run(
+        ["git", *args],
+        cwd=REPO,
+        capture_output=True,
+        text=True,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+    )
 
 
 def main() -> int:
