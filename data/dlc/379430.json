@@ -1,0 +1,55 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "From the Ashes",
+   "ids": [
+    "Bailiff",
+    "TrialAndError",
+    "Perfectionist"
+   ]
+  },
+  {
+   "name": "The Amorous Adventures of Bold Sir Hans Capon",
+   "ids": [
+    "FriendsWithoutBenefits",
+    "MasterOfArena",
+    "TrueFriend",
+    "Wingman",
+    "ICanStop",
+    "GhostOfCapon"
+   ]
+  },
+  {
+   "name": "Band of Bastards",
+   "ids": [
+    "RevenantOfLedechko",
+    "ChristianBurial",
+    "NotSoChristianBurial",
+    "Tracker",
+    "Chivalrous",
+    "PinkyPromis",
+    "Torture",
+    "MercenarysHonor",
+    "GameIsOver",
+    "LostTrinket",
+    "Saviour"
+   ]
+  },
+  {
+   "name": "A Woman's Lot",
+   "ids": [
+    "DieByTheSplinter",
+    "AWomansLot",
+    "BadGirl",
+    "LikeGhost",
+    "OneJob",
+    "Voyeur",
+    "FullhouseSinner",
+    "InfernalJustice",
+    "ASoulSaved",
+    "ClergyBoy"
+   ]
+  }
+ ]
+}

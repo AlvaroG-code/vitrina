@@ -1,0 +1,18 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "Episodio Aigis",
+   "ids": [
+    "ACH_PRGS_WILD",
+    "ACH_PRGS_COCYTUS",
+    "ACH_PRGS_CAINA",
+    "ACH_PRGS_ANTENORA",
+    "ACH_PRGS_PTOLOMEA",
+    "ACH_PRGS_JUDECCA",
+    "ACH_PRGS_EMPIREO",
+    "ACH_PRGS_ENDING"
+   ]
+  }
+ ]
+}

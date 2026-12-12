@@ -1,0 +1,22 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "Sombras de Rose",
+   "ids": [
+    "50",
+    "51",
+    "52",
+    "53",
+    "54"
+   ]
+  },
+  {
+   "name": "Mercenarios: Órdenes adicionales",
+   "ids": [
+    "55",
+    "56"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "Throes of the Watchmaker",
+   "ids": [
+    "SOS_ACHIEVEMENT_49",
+    "SOS_ACHIEVEMENT_50",
+    "SOS_ACHIEVEMENT_51",
+    "SOS_ACHIEVEMENT_52",
+    "SOS_ACHIEVEMENT_53",
+    "SOS_ACHIEVEMENT_54"
+   ]
+  }
+ ]
+}

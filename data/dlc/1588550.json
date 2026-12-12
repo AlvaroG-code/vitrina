@@ -1,0 +1,9 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "On the Trail: Deep Water",
+   "match": "^DeepWater"
+  }
+ ]
+}

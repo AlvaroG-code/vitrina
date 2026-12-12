@@ -1,0 +1,20 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "Between Dimensions",
+   "ids": [
+    "FIRST_ICT_WEAPON",
+    "GREED_IS_OVER",
+    "A_BIGGER_FAMILY",
+    "SECOND_FLOOR",
+    "FOURTH_FLOOR",
+    "SIXTH_FLOOR",
+    "EIGHT_FLOOR",
+    "IMPROVE_YOURSELF",
+    "STRANGE_WEAPON",
+    "TRICK_WEAPON_COLLECTOR"
+   ]
+  }
+ ]
+}

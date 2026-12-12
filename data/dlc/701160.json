@@ -1,0 +1,43 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "Dead Lands",
+   "ids": [
+    "ACHIEVEMENT_31",
+    "ACHIEVEMENT_32"
+   ]
+  },
+  {
+   "name": "Call of Olympus",
+   "ids": [
+    "ACHIEVEMENT_37",
+    "ACHIEVEMENT_38",
+    "ACHIEVEMENT_39",
+    "ACHIEVEMENT_40",
+    "ACHIEVEMENT_41",
+    "ACHIEVEMENT_42",
+    "ACHIEVEMENT_43",
+    "ACHIEVEMENT_44",
+    "ACHIEVEMENT_45",
+    "ACHIEVEMENT_46"
+   ]
+  },
+  {
+   "name": "Pharaoh Lands",
+   "ids": [
+    "ACHIEVEMENT_47",
+    "ACHIEVEMENT_48",
+    "ACHIEVEMENT_49",
+    "ACHIEVEMENT_50",
+    "ACHIEVEMENT_51",
+    "ACHIEVEMENT_52",
+    "ACHIEVEMENT_53",
+    "ACHIEVEMENT_54",
+    "ACHIEVEMENT_55",
+    "ACHIEVEMENT_56",
+    "ACHIEVEMENT_57"
+   ]
+  }
+ ]
+}

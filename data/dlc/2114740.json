@@ -1,0 +1,19 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "Mea Culpa",
+   "ids": [
+    "AC101",
+    "AC102",
+    "AC103",
+    "AC104",
+    "AC105",
+    "AC106",
+    "AC107",
+    "AC108",
+    "AC109"
+   ]
+  }
+ ]
+}

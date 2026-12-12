@@ -1,0 +1,14 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "Caminos distintos",
+   "ids": [
+    "43",
+    "44",
+    "45",
+    "46"
+   ]
+  }
+ ]
+}

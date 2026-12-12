@@ -23,8 +23,14 @@ Las guías se guardan en `guides/<appid>.md`. Para crear una, se la pido a Claud
 Si Steam no separa los logros por DLC, se agrupan con `data/dlc/<appid>.json`:
 
 ```json
-{ "baseName": "Juego base", "groups": [ { "name": "Nombre del DLC", "ids": ["ACH_API_NAME_1", "ACH_API_NAME_2"] } ] }
+{ "baseName": "Juego base", "groups": [
+  { "name": "Nombre del DLC", "ids": ["ACH_API_NAME_1", "ACH_API_NAME_2"] },
+  { "name": "Otro DLC", "match": "^DLC2_" },
+  { "name": "Expansión", "tag": "EXPANSIÓN GRATIS", "ids": ["ACH_40"] }
+] }
 ```
+
+`ids` es la lista exacta, `match` es una expresión regular sobre el id interno del logro y `tag` cambia la etiqueta (por defecto "DLC").
 
 ## Comandos útiles
 

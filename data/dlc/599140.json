@@ -1,0 +1,17 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "Stranger Sins",
+   "match": "^dlc_stories_"
+  },
+  {
+   "name": "Game of Crone",
+   "match": "^dlc_refugees_"
+  },
+  {
+   "name": "Better Save Soul",
+   "match": "^dlc_souls_"
+  }
+ ]
+}

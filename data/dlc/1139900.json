@@ -1,0 +1,18 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "Project_Hel",
+   "ids": [
+    "ObedientMachine",
+    "OneOfThoseDays",
+    "JustAMan",
+    "StrafingRun",
+    "LegacyDrivers",
+    "UpCloseAndPersonal",
+    "SticksAndStones",
+    "AGrade"
+   ]
+  }
+ ]
+}

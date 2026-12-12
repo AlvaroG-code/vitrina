@@ -1,0 +1,41 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "The Following",
+   "ids": [
+    "ACH_59",
+    "ACH_60",
+    "ACH_61",
+    "ACH_62",
+    "ACH_63",
+    "ACH_64",
+    "ACH_65",
+    "ACH_66",
+    "ACH_67",
+    "ACH_68"
+   ]
+  },
+  {
+   "name": "The Bozak Horde",
+   "ids": [
+    "ACH_54"
+   ]
+  },
+  {
+   "name": "Hellraid",
+   "ids": [
+    "ACH_70",
+    "ACH_71",
+    "ACH_72",
+    "ACH_73",
+    "ACH_74",
+    "ACH_75",
+    "ACH_76",
+    "ACH_77",
+    "ACH_78",
+    "ACH_79"
+   ]
+  }
+ ]
+}

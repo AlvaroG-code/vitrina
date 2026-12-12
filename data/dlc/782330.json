@@ -1,0 +1,38 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "The Ancient Gods - Parte 1",
+   "ids": [
+    "NEW_ACHIEVEMENT_2_1",
+    "NEW_ACHIEVEMENT_2_2",
+    "NEW_ACHIEVEMENT_2_3",
+    "NEW_ACHIEVEMENT_2_4",
+    "NEW_ACHIEVEMENT_2_5",
+    "NEW_ACHIEVEMENT_2_6",
+    "NEW_ACHIEVEMENT_2_7"
+   ]
+  },
+  {
+   "name": "The Ancient Gods - Parte 2",
+   "ids": [
+    "NEW_ACHIEVEMENT_2_8",
+    "NEW_ACHIEVEMENT_2_9",
+    "NEW_ACHIEVEMENT_2_10",
+    "NEW_ACHIEVEMENT_2_11",
+    "NEW_ACHIEVEMENT_2_12",
+    "NEW_ACHIEVEMENT_2_13",
+    "NEW_ACHIEVEMENT_2_14"
+   ]
+  },
+  {
+   "name": "Horde Mode",
+   "tag": "EXPANSIÓN GRATIS",
+   "ids": [
+    "NEW_ACHIEVEMENT_2_15",
+    "NEW_ACHIEVEMENT_2_16",
+    "NEW_ACHIEVEMENT_2_17"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "Isle of Siptah",
+   "match": "^ACH_Siptah_"
+  }
+ ]
+}

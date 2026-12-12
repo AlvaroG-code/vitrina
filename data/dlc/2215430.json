@@ -1,0 +1,40 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "Isla de Iki",
+   "tag": "EXPANSIÓN",
+   "ids": [
+    "_autoGenTrophy_0060",
+    "_autoGenTrophy_0061",
+    "_autoGenTrophy_0062",
+    "_autoGenTrophy_0063",
+    "_autoGenTrophy_0064",
+    "_autoGenTrophy_0065",
+    "_autoGenTrophy_0066",
+    "_autoGenTrophy_0067",
+    "_autoGenTrophy_0068",
+    "_autoGenTrophy_0069",
+    "_autoGenTrophy_0070",
+    "_autoGenTrophy_0071",
+    "_autoGenTrophy_0072"
+   ]
+  },
+  {
+   "name": "Leyendas",
+   "tag": "MODO ONLINE",
+   "ids": [
+    "_autoGenTrophy_0052",
+    "_autoGenTrophy_0053",
+    "_autoGenTrophy_0054",
+    "_autoGenTrophy_0055",
+    "_autoGenTrophy_0056",
+    "_autoGenTrophy_0057",
+    "_autoGenTrophy_0073",
+    "_autoGenTrophy_0074",
+    "_autoGenTrophy_0075",
+    "_autoGenTrophy_0076"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "Las aventuras de Joe el Pistolero",
+   "ids": [
+    "ach_51",
+    "ach_52",
+    "ach_53",
+    "ach_54",
+    "ach_55",
+    "ach_56",
+    "ach_57",
+    "ach_58",
+    "ach_59",
+    "ach_60"
+   ]
+  },
+  {
+   "name": "Los diarios de Muerte Silenciosa",
+   "ids": [
+    "ach_61",
+    "ach_62",
+    "ach_63",
+    "ach_64",
+    "ach_65",
+    "ach_66",
+    "ach_67",
+    "ach_68",
+    "ach_69",
+    "ach_70"
+   ]
+  },
+  {
+   "name": "Las hazañas del capitán Wilkins",
+   "ids": [
+    "ach_71",
+    "ach_72",
+    "ach_73",
+    "ach_74",
+    "ach_75",
+    "ach_76",
+    "ach_77",
+    "ach_78",
+    "ach_79",
+    "ach_80"
+   ]
+  }
+ ]
+}

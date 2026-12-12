@@ -1,0 +1,23 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "Phantom Liberty",
+   "ids": [
+    "KingOfTheCups",
+    "KingOfThePentacles",
+    "KingOfTheWands",
+    "KingOfTheSwords",
+    "TheTower",
+    "Kingmaker",
+    "AllThePresidentsMen",
+    "DirtyWork",
+    "HydraIsDead",
+    "EasyComeEasyGo",
+    "IHateSpider",
+    "RelicMaster",
+    "DogtownLaw"
+   ]
+  }
+ ]
+}

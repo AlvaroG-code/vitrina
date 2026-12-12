@@ -1,0 +1,43 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "Lord of the Hunt",
+   "ids": [
+    "A_Short_Intro",
+    "Most_Dangerous",
+    "On_The_Prowl",
+    "Uruk_Showers",
+    "Ghuls_Gone_Wild",
+    "Rattle_The_Hive",
+    "OMother",
+    "I_Had_To_Put_Him_Down",
+    "Flames_Make_It_Go_Faster",
+    "Nom_Nom_Nom",
+    "Hot_Flashes",
+    "The_Collector",
+    "Beast_Master"
+   ]
+  },
+  {
+   "name": "The Bright Lord",
+   "ids": [
+    "Betrayed",
+    "Scouring",
+    "Burning_Shadow",
+    "Dominion",
+    "Battle_Forged",
+    "Shadow_To_Shadow",
+    "Silver_Fist",
+    "Eregion_Reforged"
+   ]
+  },
+  {
+   "name": "Prueba del Anillo",
+   "ids": [
+    "Beyond_Epic",
+    "Lord_Of_The_Ring"
+   ]
+  }
+ ]
+}

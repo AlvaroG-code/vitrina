@@ -313,7 +313,9 @@ function groupAchievements(ach, dlc) {
   if (!dlc?.groups?.length) return [{ name: 'Juego base', items: list }];
   const used = new Set();
   const groups = dlc.groups.map((gr) => {
-    const items = list.filter((a) => gr.ids.includes(a.id));
+    // "ids": lista exacta; "match": expresión regular sobre el id interno del logro
+    const re = gr.match ? new RegExp(gr.match) : null;
+    const items = list.filter((a) => !used.has(a.id) && ((gr.ids || []).includes(a.id) || (re && re.test(a.id))));
     items.forEach((a) => used.add(a.id));
     return { name: gr.name, isDlc: true, tag: gr.tag || 'DLC', items };
   });

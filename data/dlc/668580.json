@@ -1,0 +1,65 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "Annihilation Instinct",
+   "ids": [
+    "playthroughWeirdScience",
+    "playthroughLordOfTheFlies",
+    "playthroughGirsBestFriend",
+    "playthroughReturnToUtopia",
+    "battleDivideEtImpera",
+    "battleBoxInBottle",
+    "battleJohnSilversCrew",
+    "battleRedOctober",
+    "craftMaximumStrength"
+   ]
+  },
+  {
+   "name": "Trapped in Limbo",
+   "ids": [
+    "appleSurfer",
+    "defenderOfNature",
+    "iLoveThisCasino",
+    "cuttingThroughTheWavesOfLimbo",
+    "conquerorOfAnnapurna",
+    "conquerorOfChomolungma",
+    "limboSurfer",
+    "easyWalk",
+    "goldenFever",
+    "overKill"
+   ]
+  },
+  {
+   "name": "Enchantment Under the Sea",
+   "ids": [
+    "MobiDik",
+    "SurvivalMaster",
+    "DemonstrationOfViolence",
+    "EndOfDLC3",
+    "WaterSports",
+    "YouReadTheInstructions",
+    "FirstTalkDLC3",
+    "Beyond",
+    "MurenaDead",
+    "LastJump",
+    "EnotDead"
+   ]
+  },
+  {
+   "name": "Blood on Crystal",
+   "ids": [
+    "ValidolsTasks",
+    "EasterEggFromFluffy",
+    "RaccoonFigurine",
+    "SecretMeet",
+    "DeathTerminator",
+    "LastTwinsDead",
+    "SaveSechinov",
+    "GoodbyeOldFriend",
+    "DLC4End",
+    "CrystalPlatinum"
+   ]
+  }
+ ]
+}

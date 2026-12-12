@@ -1,0 +1,18 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "Breach of Trust",
+   "ids": [
+    "FinishS2Act1",
+    "FinishS2Act2",
+    "FinishS2Story",
+    "Evacuation",
+    "Comeback",
+    "FlawlessVictory",
+    "Prepper",
+    "S2StoryNoDeaths"
+   ]
+  }
+ ]
+}

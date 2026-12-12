@@ -1,0 +1,34 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "The Grimm Troupe",
+   "tag": "EXPANSIÓN GRATIS",
+   "ids": [
+    "GRIMM",
+    "NIGHTMARE_GRIMM",
+    "BANISHMENT"
+   ]
+  },
+  {
+   "name": "Hidden Dreams",
+   "tag": "EXPANSIÓN GRATIS",
+   "ids": [
+    "WHITE_DEFENDER",
+    "GREY_PRINCE"
+   ]
+  },
+  {
+   "name": "Godmaster",
+   "tag": "EXPANSIÓN GRATIS",
+   "ids": [
+    "PANTHEON1",
+    "PANTHEON2",
+    "PANTHEON3",
+    "PANTHEON4",
+    "ENDINGD",
+    "COMPLETIONGG"
+   ]
+  }
+ ]
+}
