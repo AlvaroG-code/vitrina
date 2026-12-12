@@ -1,0 +1,38 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "Abyssal Terrors",
+   "match": "(_abyss$|^chal_(sailor|curious|builder|captain|creature|chef|druid|dwarf|gangster|diver|hiker|buccaneer|ogre|romantic)$)"
+  },
+  {
+   "name": "Primal Dread",
+   "ids": [
+    "chal_beast_master",
+    "chal_difficulty_6",
+    "chal_wounded",
+    "chal_dig_site",
+    "chal_flesh_and_steel",
+    "chal_whip_it",
+    "chal_bone_collector",
+    "chal_floor_is_lava",
+    "chal_crate_expectations",
+    "chal_trophy_hunter",
+    "chal_clever_girl",
+    "chal_well_done",
+    "chal_egg_hunt",
+    "chal_petting_zoo",
+    "chal_archaeologist",
+    "chal_arsonist",
+    "chal_caveman",
+    "chal_droid",
+    "chal_mad_scientist",
+    "chal_poacher",
+    "chal_survivor",
+    "chal_time_shifter",
+    "chal_variant",
+    "chal_veteran"
+   ]
+  }
+ ]
+}

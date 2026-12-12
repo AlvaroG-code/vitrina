@@ -1,0 +1,16 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "Whistleblower",
+   "ids": [
+    "Achievement_8",
+    "Achievement_9",
+    "Achievement_10",
+    "Achievement_11",
+    "Achievement_12",
+    "Achievement_13"
+   ]
+  }
+ ]
+}

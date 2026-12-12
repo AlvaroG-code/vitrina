@@ -1,0 +1,43 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "The Assignment",
+   "ids": [
+    "ach_45",
+    "ach_46",
+    "ach_47",
+    "ach_48",
+    "ach_49",
+    "ach_50",
+    "ach_51"
+   ]
+  },
+  {
+   "name": "The Consequence",
+   "ids": [
+    "ach_55",
+    "ach_56",
+    "ach_57",
+    "ach_58",
+    "ach_59",
+    "ach_60"
+   ]
+  },
+  {
+   "name": "The Executioner",
+   "ids": [
+    "ach_61",
+    "ach_62",
+    "ach_63",
+    "ach_64",
+    "ach_65",
+    "ach_66",
+    "ach_67",
+    "ach_68",
+    "ach_69",
+    "ach_70"
+   ]
+  }
+ ]
+}

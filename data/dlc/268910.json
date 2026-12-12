@@ -1,0 +1,21 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "The Delicious Last Course",
+   "ids": [
+    "CompleteWorldDLC",
+    "ARankWorldDLC",
+    "DefeatBossAsChalice",
+    "DefeatXBossesAsChalice",
+    "ChaliceSuperWin",
+    "DefeatBossDLCWeapon",
+    "DefeatAllKOG",
+    "DefeatKOGGauntlet",
+    "DefeatSaltbaker",
+    "SRankAnyDLC",
+    "DefeatBossNoMinions"
+   ]
+  }
+ ]
+}

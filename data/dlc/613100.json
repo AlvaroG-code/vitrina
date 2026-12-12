@@ -1,0 +1,17 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "Pets",
+   "match": "^Pets_"
+  },
+  {
+   "name": "Farm",
+   "match": "^Farm_"
+  },
+  {
+   "name": "Dine Out",
+   "match": "^DineOut_"
+  }
+ ]
+}

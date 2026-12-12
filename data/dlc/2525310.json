@@ -1,0 +1,13 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "The Tribe",
+   "match": "^CHD"
+  },
+  {
+   "name": "The North",
+   "match": "^CHE"
+  }
+ ]
+}

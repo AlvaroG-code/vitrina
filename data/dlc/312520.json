@@ -1,0 +1,39 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "Downpour",
+   "ids": [
+    "GourmandEnding",
+    "ArtificerEnding",
+    "RivuletEnding",
+    "SpearmasterEnding",
+    "SaintEnding",
+    "ChallengeMode",
+    "Quests",
+    "PassageMartyr",
+    "PassageNomad",
+    "PassagePilgrim",
+    "PassageMother"
+   ]
+  },
+  {
+   "name": "The Watcher",
+   "ids": [
+    "WarpPoint",
+    "BadWarp",
+    "AncientUrban",
+    "SpinningTopEnding",
+    "RotPrince",
+    "RotPrinceEnding",
+    "RippleDimension",
+    "RippleCreature",
+    "VoidWeaver",
+    "WeaverAbility",
+    "VoidWeaverEnding",
+    "PearlReader",
+    "WatcherAscension"
+   ]
+  }
+ ]
+}

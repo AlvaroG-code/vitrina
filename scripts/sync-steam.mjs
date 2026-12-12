@@ -138,13 +138,14 @@ async function main() {
     }
 
     // Tienda: imagen de cabecera y nombre real (el del esquema puede ser un nombre interno, p. ej. "Texas")
-    if ((!g.header || (!g.owned && !g.storeName)) && storeCalls < 150) {
+    const rawName = /^(App |ValveTestApp)\d+$/.test(g.name);
+    if ((!g.header || ((!g.owned || rawName) && !g.storeName)) && storeCalls < 150) {
       storeCalls++;
       const si = await storeInfo(appid);
       if (si) { g.header = si.header; g.storeName = si.name; }
       await sleep(400);
     }
-    if (!g.owned && g.storeName) g.name = g.storeName;
+    if ((!g.owned || /^(App |ValveTestApp)\d+$/.test(g.name)) && g.storeName) g.name = g.storeName;
 
     await writeJson(file, { appid, name: g.name, schema, global: global || {}, player });
   });

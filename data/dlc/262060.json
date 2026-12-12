@@ -1,0 +1,55 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "The Crimson Court",
+   "ids": [
+    "slay_a_squiffy_with_jester",
+    "slay_the_baron",
+    "slay_the_viscount",
+    "slay_the_countess",
+    "get_crimson_curse",
+    "collect_trinket_set",
+    "build_a_district_building",
+    "build_the_red_hook",
+    "recruit_a_flagellant",
+    "collect_the_invitation",
+    "lose_a_cursed_hero",
+    "kill_an_ally_through_curse",
+    "get_crimson_curse_via_contagion",
+    "slay_the_fanatic",
+    "rescue_a_prisoner",
+    "entire_roster_has_curse"
+   ]
+  },
+  {
+   "name": "The Color of Madness",
+   "ids": [
+    "plowshares_to_swords",
+    "lost_in_dust",
+    "taste_of_madness",
+    "merciful_act",
+    "defeat_sleeper",
+    "shards_well_spent",
+    "build_windmill",
+    "this_is_nothing",
+    "hollow_reckoning",
+    "ashes_to_ashes",
+    "mouth_of_madness",
+    "blinders_lifted",
+    "rogues_gallery",
+    "defeat_thing_from_stars",
+    "revenant_riposte",
+    "blue_skies_ahead",
+    "four_hero_dodge_miller",
+    "lining_pocket",
+    "rainbows_end",
+    "pipe_dream"
+   ]
+  },
+  {
+   "name": "The Butcher's Circus",
+   "match": "^arena_"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "The Pale Reach",
+   "match": "^DLC_3_"
+  },
+  {
+   "name": "The Iron Rig",
+   "match": "^DLC_4_"
+  }
+ ]
+}

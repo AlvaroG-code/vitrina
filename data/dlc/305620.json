@@ -1,0 +1,14 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "Wintermute",
+   "tag": "EXPANSIÃ“N GRATIS",
+   "match": "^EP\\d"
+  },
+  {
+   "name": "Tales from the Far Territory",
+   "match": "^DLC01_"
+  }
+ ]
+}

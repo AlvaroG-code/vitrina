@@ -1,0 +1,49 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "Slingshot",
+   "ids": [
+    "ACHIEVEMENT_50",
+    "ACHIEVEMENT_51",
+    "ACHIEVEMENT_52",
+    "ACHIEVEMENT_53"
+   ]
+  },
+  {
+   "name": "Enemy Within",
+   "ids": [
+    "ACHIEVEMENT_55",
+    "ACHIEVEMENT_56",
+    "ACHIEVEMENT_57",
+    "ACHIEVEMENT_58",
+    "ACHIEVEMENT_59",
+    "ACHIEVEMENT_60",
+    "ACHIEVEMENT_61",
+    "ACHIEVEMENT_62",
+    "ACHIEVEMENT_63",
+    "ACHIEVEMENT_64",
+    "ACHIEVEMENT_65",
+    "ACHIEVEMENT_66",
+    "ACHIEVEMENT_67",
+    "ACHIEVEMENT_68",
+    "ACHIEVEMENT_69",
+    "ACHIEVEMENT_70",
+    "ACHIEVEMENT_71",
+    "ACHIEVEMENT_72",
+    "ACHIEVEMENT_73",
+    "ACHIEVEMENT_74",
+    "ACHIEVEMENT_75",
+    "ACHIEVEMENT_76",
+    "ACHIEVEMENT_77",
+    "ACHIEVEMENT_78",
+    "ACHIEVEMENT_79",
+    "ACHIEVEMENT_80",
+    "ACHIEVEMENT_81",
+    "ACHIEVEMENT_82",
+    "ACHIEVEMENT_83",
+    "ACHIEVEMENT_84"
+   ]
+  }
+ ]
+}

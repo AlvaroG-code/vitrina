@@ -1,0 +1,13 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "Stories",
+   "match": "^STORIES_"
+  },
+  {
+   "name": "Forget Celebrations",
+   "match": "^LASTDLC_"
+  }
+ ]
+}

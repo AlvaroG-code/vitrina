@@ -1,0 +1,17 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "Secrets of the Maw",
+   "ids": [
+    "FunAndGamesAhead",
+    "EndInSight",
+    "IsAnybodyOutThere",
+    "AshesInTheMaw",
+    "WellMeetAgain",
+    "AshesToAshes",
+    "ImLosingYou"
+   ]
+  }
+ ]
+}

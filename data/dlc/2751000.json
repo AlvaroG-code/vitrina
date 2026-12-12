@@ -1,0 +1,21 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "Mask of Darkness",
+   "ids": [
+    "POP_TLC_31",
+    "POP_TLC_32",
+    "POP_TLC_33",
+    "POP_TLC_34",
+    "POP_TLC_35",
+    "POP_TLC_36",
+    "POP_TLC_37",
+    "POP_TLC_38",
+    "POP_TLC_39",
+    "POP_TLC_40",
+    "POP_TLC_41"
+   ]
+  }
+ ]
+}

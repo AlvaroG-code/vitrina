@@ -1,0 +1,18 @@
+{
+ "baseName": "Juego base",
+ "groups": [
+  {
+   "name": "Vergil's Downfall",
+   "ids": [
+    "Achievement_51",
+    "Achievement_52",
+    "Achievement_53",
+    "Achievement_54",
+    "Achievement_55",
+    "Achievement_56",
+    "Achievement_57",
+    "Achievement_58"
+   ]
+  }
+ ]
+}
