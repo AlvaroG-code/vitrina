@@ -29,6 +29,8 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # lo último de main, no el commit que lanzó la ejecución (evita conflictos si hay varias en cola)
 
       - uses: actions/setup-node@v4
         with:
