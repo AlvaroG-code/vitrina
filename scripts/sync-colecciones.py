@@ -66,38 +66,57 @@ def git(*args: str) -> subprocess.CompletedProcess:
     )
 
 
-def main() -> int:
-    push = "--no-push" not in sys.argv
-    tiene_remoto = bool(git("remote").stdout.strip())
-    if push and tiene_remoto:
+def registrar(texto: str) -> None:
+    # Con pythonw no hay consola: los avisos se guardan en un .log (ignorado por git).
+    if sys.stdout:
+        print(texto)
+    with open(REPO / "colecciones.log", "a", encoding="utf-8") as f:
+        f.write(f"{datetime.now().isoformat(timespec='seconds')} {texto}\n")
+
+
+def subir() -> int:
+    """Sube los commits pendientes, también los que se quedaron atascados en pasadas anteriores."""
+    for _ in range(3):
+        if git("rev-list", "--count", "@{u}..HEAD").stdout.strip() == "0":
+            return 0
+        r = git("push", "-q")
+        if r.returncode == 0:
+            registrar("Subido a GitHub.")
+            return 0
+        # Lo normal es que GitHub Actions haya subido datos entre medias: se traen y se reintenta.
         git("pull", "--rebase", "--autostash", "-q")
+    registrar("Error al subir: " + (r.stderr or "").strip())
+    return 1
+
+
+def main() -> int:
+    push = "--no-push" not in sys.argv and bool(git("remote").stdout.strip())
+    if push:
+        r = git("pull", "--rebase", "--autostash", "-q")
+        if r.returncode != 0:
+            registrar("Error al traer cambios: " + (r.stderr or "").strip())
 
     colecciones = leer_colecciones()
     anterior = {}
     if SALIDA.exists():
         anterior = json.loads(SALIDA.read_text(encoding="utf-8")).get("collections", {})
 
-    if anterior == colecciones:
-        print("Colecciones sin cambios.")
-        return 0
+    if anterior != colecciones:
+        SALIDA.parent.mkdir(parents=True, exist_ok=True)
+        SALIDA.write_text(
+            json.dumps(
+                {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "collections": colecciones},
+                ensure_ascii=False,
+                indent=1,
+            ),
+            encoding="utf-8",
+        )
+        registrar(f"Colecciones exportadas: { {k: len(v) for k, v in colecciones.items()} }")
+        if push:
+            git("add", str(SALIDA))
+            git("commit", "-q", "-m", "Colecciones actualizadas desde el PC", "--", str(SALIDA))
 
-    SALIDA.parent.mkdir(parents=True, exist_ok=True)
-    SALIDA.write_text(
-        json.dumps(
-            {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "collections": colecciones},
-            ensure_ascii=False,
-            indent=1,
-        ),
-        encoding="utf-8",
-    )
-    print("Colecciones exportadas:", {k: len(v) for k, v in colecciones.items()})
-
-    if push and tiene_remoto:
-        git("add", str(SALIDA))
-        git("commit", "-q", "-m", "Colecciones actualizadas desde el PC")
-        r = git("push", "-q")
-        print("Subido a GitHub." if r.returncode == 0 else "Error al subir: " + r.stderr)
-    return 0
+    return subir() if push else 0
 
 
 if __name__ == "__main__":
