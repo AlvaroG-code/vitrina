@@ -6,7 +6,7 @@ Web con mis logros de Steam: juegos **completados**, **completando ahora**, **a 
 
 | Parte | Qué hace | Cada cuánto |
 |---|---|---|
-| `scripts/sync-colecciones.py` (en mi PC) | Lee mis colecciones de Steam y las sube a GitHub | Al iniciar sesión y cada hora (tarea programada) |
+| `scripts/sync-colecciones.py` (en mi PC) | Lee mis colecciones de Steam y las sube a GitHub | Al iniciar sesión y cada 10 minutos (tarea programada) |
 | `.github/workflows/sync.yml` (en GitHub) | Descarga juegos y logros con la API de Steam y publica la web | Cada 30 min y en cada push |
 | `index.html` + `js/app.js` | La web: solo lee los JSON de `data/` | — |
 
