@@ -423,7 +423,7 @@ function markdown(md) {
     else if (/^\|/.test(l)) {
       const rows = []; while (i < lines.length && /^\|/.test(lines[i])) rows.push(lines[i++]);
       const cells = (r) => r.replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
-      const body = rows.filter((r) => !/^\|[\s:-|]+\|$/.test(r));
+      const body = rows.filter((r) => !/^\|[\s:|-]+\|$/.test(r));
       out += `<table><thead><tr>${cells(body[0]).map((c) => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${body.slice(1).map((r) => `<tr>${cells(r).map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
     }
     else if (/^---+$/.test(l.trim())) { out += '<hr>'; i++; }
