@@ -1,4 +1,6 @@
 // La Vitrina de Álvaro — web estática que lee data/*.json (generados por scripts/sync-steam.mjs)
+import { crearTema } from './temas.js';
+
 const $ = (s, el = document) => el.querySelector(s);
 const app = $('#app');
 const modal = $('#modal');
@@ -101,7 +103,7 @@ async function load() {
 function cover(g) {
   const alt = g.header || `${CDN}/${g.appid}/header.jpg`;
   return `<img class="cover" loading="lazy" alt="" src="${CDN}/${g.appid}/library_600x900.jpg"
-    onerror="if(!this.dataset.f){this.dataset.f=1;this.classList.add('wide');this.src='${esc(alt)}'}else{this.remove()}">
+    onerror="if(!this.dataset.f){this.dataset.f=1;this.classList.add('wide');this.src='${esc(alt)}';this.parentElement.style.backgroundImage='url(${esc(alt)})'}else{this.remove()}">
     <div class="fallback-title">${esc(g.name)}</div>`;
 }
 function card(g, i) {
@@ -124,6 +126,8 @@ function card(g, i) {
     </div></a>`;
 }
 
+const TEMA = crearTema(document.documentElement.dataset.tema, { esc, cover, fmtDate, fmtH, unlockItem });
+
 // ---------- vistas ----------
 function viewVitrina() {
   const t = D.totals;
@@ -133,7 +137,7 @@ function viewVitrina() {
   const visible = SECTIONS.filter((s) => state.filter === 'todos' || state.filter === s.key);
 
   const recent = (D.activity.recent || []).slice(0, 14);
-  app.innerHTML = `
+  const cabecera = TEMA ? TEMA.hero(D, recent) : `
     <section class="hero">
       ${p?.avatar ? `<img class="hero-avatar" src="${esc(p.avatar)}" alt="">` : ''}
       <div><h1>La Vitrina <span>de Álvaro</span></h1>
@@ -148,7 +152,8 @@ function viewVitrina() {
       <div class="stat"><b>${t.horas.toLocaleString('es')}</b><small>Horas jugadas</small></div>
     </section>
     ${recent.length ? `<section class="section"><div class="section-head"><h2>Últimos logros</h2><a class="hint" href="#/actividad">Ver toda la actividad →</a></div>
-      <div class="strip">${recent.map(unlockItem).join('')}</div></section>` : ''}
+      <div class="strip">${recent.map(unlockItem).join('')}</div></section>` : ''}`;
+  app.innerHTML = `${cabecera}
     <div class="controls">
       <div class="chips">
         <button class="chip ${state.filter === 'todos' ? 'active' : ''}" data-f="todos">Todos</button>
@@ -159,10 +164,11 @@ function viewVitrina() {
     </div>
     <div id="sections">${visible.map((s) => {
       const list = D.sets[s.key].filter((g) => !q || g.name.toLowerCase().includes(q)).sort(sorter);
-      if (!list.length && (q || s.key === 'encurso')) return s.key === 'encurso' && !q ? `<section class="section"><div class="section-head"><h2>${s.emoji} ${s.title}</h2></div><div class="empty">Ahora mismo no estás con ningún juego. Cuando juegues a uno, aparecerá aquí solo.</div></section>` : '';
+      if (!list.length && (q || s.key === 'encurso')) return s.key === 'encurso' && !q ? `<section class="section"><div class="section-head"><h2>${TEMA ? '' : `${s.emoji} `}${s.title}</h2></div><div class="empty">Ahora mismo no estás con ningún juego. Cuando juegues a uno, aparecerá aquí solo.</div></section>` : '';
+      const nota = TEMA?.nota(s.key);
       return `<section class="section" id="sec-${s.key}">
-        <div class="section-head"><h2>${s.emoji} ${s.title}</h2><span class="count">${list.length}</span></div>
-        ${list.length ? `<div class="grid">${list.map(card).join('')}</div>` : '<div class="empty">Nada por aquí todavía.</div>'}
+        <div class="section-head"><h2>${TEMA ? '' : `${s.emoji} `}${s.title}</h2><span class="count">${list.length}</span>${nota ? `<span class="hint">${nota}</span>` : ''}</div>
+        ${list.length ? (TEMA ? TEMA.lista(list, s.key, D.guides) : `<div class="grid">${list.map(card).join('')}</div>`) : '<div class="empty">Nada por aquí todavía.</div>'}
       </section>`;
     }).join('')}</div>`;
 
@@ -177,6 +183,7 @@ function viewVitrina() {
     const s2 = $('.search', app); s2.focus(); s2.setSelectionRange(pos, pos);
   });
   $('.sort', app).addEventListener('change', (e) => { state.sort = e.target.value; localStorage.setItem('sort', state.sort); viewVitrina(); });
+  bindTips();
 }
 
 function unlockItem(u) {
@@ -227,15 +234,15 @@ function viewEstadisticas() {
       <div class="panel chart"><h3>Logros por mes</h3><p class="sub">Últimos 12 meses.</p>${barChart(months, 'logros')}</div>
       <div class="panel chart"><h3>Juegos completados por año</h3><p class="sub">Según la fecha del último logro.</p>${yearData.length ? barChart(yearData, 'juegos') : '<div class="empty">Sin datos todavía.</div>'}</div>
     </div>
-    <div class="panel"><h3>💎 Tus logros más raros</h3><p class="sub">Los que menos jugadores de Steam tienen.</p>
+    <div class="panel"><h3>${TEMA ? '' : '💎 '}Tus logros más raros</h3><p class="sub">Los que menos jugadores de Steam tienen.</p>
       <div class="rare-grid">${rarest.map((u) => `<a class="unlock" href="#/juego/${u.appid}"><img src="${esc(u.icon)}" alt="" loading="lazy"><div><b>${esc(u.name)}</b><small>${esc(u.game)}</small></div><span class="pct">${pctTxt(u.global)}</span></a>`).join('') || '<div class="empty">Sin datos todavía.</div>'}</div></div>
-    <div class="panel"><h3>🎯 A punto de caer</h3><p class="sub">Los juegos por completar con más progreso.</p>
-      <div class="grid">${close.map(card).join('') || '<div class="empty">Nada por ahora.</div>'}</div></div>`;
+    <div class="panel"><h3>${TEMA ? '' : '🎯 '}A punto de caer</h3><p class="sub">Los juegos por completar con más progreso.</p>
+      <div class="grid">${TEMA && close.length ? TEMA.lista(close, 'encurso', D.guides) : close.map(card).join('') || '<div class="empty">Nada por ahora.</div>'}</div></div>`;
   bindTips();
 }
 
 // ---------- gráficos (SVG con tooltip) ----------
-const HEAT = ['rgba(255,255,255,.06)', '#3b3378', '#5a4cc0', '#8b7bff', '#c9c0ff'];
+const HEAT = TEMA?.heat || ['rgba(255,255,255,.06)', '#3b3378', '#5a4cc0', '#8b7bff', '#c9c0ff'];
 function heatmap(byDay) {
   const cell = 12, gap = 3, step = cell + gap;
   const end = new Date(); end.setHours(0, 0, 0, 0);
@@ -251,13 +258,13 @@ function heatmap(byDay) {
     const n = byDay[key] || 0;
     if (d.getDate() <= 7 && dow === 0 && d.getMonth() !== lastMonth) {
       lastMonth = d.getMonth();
-      monthLabels += `<text x="${30 + week * step}" y="10" fill="#6f7594" font-size="10">${d.toLocaleDateString('es', { month: 'short' })}</text>`;
+      monthLabels += `<text x="${30 + week * step}" y="10" class="heat-t" font-size="10">${d.toLocaleDateString('es', { month: 'short' })}</text>`;
     }
     rects += `<rect x="${30 + week * step}" y="${18 + dow * step}" width="${cell}" height="${cell}" rx="3" fill="${HEAT[lvl(n)]}"
       data-tip="<b>${n} logro${n === 1 ? '' : 's'}</b>${d.toLocaleDateString('es', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}"/>`;
   }
   const w = 30 + (week + 1) * step, h = 18 + 7 * step;
-  const days = ['L', '', 'X', '', 'V', '', ''].map((l, i) => (l ? `<text x="12" y="${18 + i * step + 10}" fill="#6f7594" font-size="10">${l}</text>` : '')).join('');
+  const days = ['L', '', 'X', '', 'V', '', ''].map((l, i) => (l ? `<text x="12" y="${18 + i * step + 10}" class="heat-t" font-size="10">${l}</text>` : '')).join('');
   return `<div class="heatmap"><svg width="${w}" height="${h}" role="img" aria-label="Calendario de logros por día">${monthLabels}${days}${rects}</svg></div>
     <div class="heat-legend">Menos ${HEAT.map((c) => `<i style="background:${c}"></i>`).join('')} Más</div>`;
 }
@@ -285,11 +292,12 @@ function barChart(data, unit) {
 }
 function bindTips() {
   app.querySelectorAll('[data-tip]').forEach((el) => {
-    el.addEventListener('pointerenter', () => { tip.innerHTML = el.dataset.tip; tip.hidden = false; });
+    el.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'touch') return; tip.innerHTML = el.dataset.tip; tip.hidden = false; });
     el.addEventListener('pointermove', (e) => {
       const r = tip.getBoundingClientRect();
       tip.style.left = `${Math.min(innerWidth - r.width - 8, Math.max(8, e.clientX - r.width / 2))}px`;
-      tip.style.top = `${e.clientY - r.height - 12}px`;
+      tip.style.top = `${Math.max(8, e.clientY - r.height - 12)}px`;
     });
     el.addEventListener('pointerleave', () => { tip.hidden = true; });
   });
@@ -333,6 +341,7 @@ function achRow(a) {
 
 async function openGame(appid, tab = 'logros') {
   const g = D.games[appid] || { appid, name: `App ${appid}`, total: 0, unlocked: 0, pct: 0 };
+  tip.hidden = true;
   if (!modal.open) modal.showModal();
   modalBody.innerHTML = `<div class="loading"><div class="spinner"></div></div>`;
   const { ach, dlc } = await loadGame(appid);
@@ -347,10 +356,10 @@ async function openGame(appid, tab = 'logros') {
         ${g.lastPlayed ? `<div><b>${fmtDate(g.lastPlayed)}</b>última partida</div>` : ''}
       </div></div>
     <div class="g-actions">
-      <a class="btn ${tab === 'guia' ? '' : 'primary'}" href="#/juego/${appid}/guia">📖 ${D.guides.has(appid) ? 'Ver guía de logros' : 'Generar guía de logros'}</a>
-      ${tab === 'guia' ? `<a class="btn" href="#/juego/${appid}">🏅 Ver logros</a>` : ''}
+      <a class="btn ${tab === 'guia' ? '' : 'primary'}" href="#/juego/${appid}/guia">${TEMA ? '' : '📖 '}${D.guides.has(appid) ? 'Ver guía de logros' : 'Generar guía de logros'}</a>
+      ${tab === 'guia' ? `<a class="btn" href="#/juego/${appid}">${TEMA ? '' : '🏅 '}Ver logros</a>` : ''}
       <a class="btn" href="https://store.steampowered.com/app/${appid}" target="_blank" rel="noopener">Tienda</a>
-      <a class="btn" href="steam://run/${appid}">▶ Jugar</a>
+      <a class="btn" href="steam://run/${appid}">${TEMA ? '' : '▶ '}Jugar</a>
     </div>`;
 
   if (tab === 'guia') {

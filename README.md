@@ -12,6 +12,12 @@ Web con mis logros de Steam: juegos **completados**, **completando ahora**, **a 
 
 La clave de la API de Steam está guardada como secreto `STEAM_API_KEY` en GitHub y en `.env` en local. **Nunca** se sube al repo.
 
+## Diseño
+
+La web se ve como un **álbum de cromos**: cada juego se colorea según su progreso y los que están al 100 % son brillantes. `css/styles.css` es la base, `css/album.css` el diseño y `js/temas.js` pinta la portada.
+
+Hay otro diseño guardado, la **estantería**. Para usarlo, en `index.html` cambia `data-tema="album"` por `data-tema="estanteria"`, `css/album.css` por `css/estanteria.css` y la fuente de Google por `Sofia+Sans:wght@400;500;600;700&family=Sofia+Sans+Extra+Condensed:wght@600;700;800`.
+
 ## Guías de logros
 
 Las guías se guardan en `guides/<appid>.md`. Para crear una, se la pido a Claude Code:

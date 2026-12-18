@@ -1,6 +1,6 @@
 // Service worker: la web funciona sin conexión con los últimos datos descargados.
-const CACHE = 'vitrina-v1';
-const SHELL = ['./', 'index.html', 'css/styles.css', 'js/app.js', 'manifest.webmanifest', 'icons/icon-192.png'];
+const CACHE = 'vitrina-v2';
+const SHELL = ['./', 'index.html', 'css/styles.css', 'css/album.css', 'js/app.js', 'js/temas.js', 'manifest.webmanifest', 'icons/icon-192.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
