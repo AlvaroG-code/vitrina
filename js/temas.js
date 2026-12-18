@@ -55,15 +55,35 @@ export function crearTema(nombre, u) {
       <span class="cromo-pie"><b>${esc(g.name)}</b><small>${esc(estado(g))}</small></span></a>`;
   };
   const album = {
-    heat: ['#e3e6f5', '#b9c3fb', '#7f90f5', '#3f58ea', '#1a2a9c'],
+    heat: ['#e6e8f4', '#bcc5fb', '#8494f6', '#4a60ee', '#2030a8'],
     hero(D, recientes) {
       const t = D.totals;
+      const brillantes = D.sets.completados.filter(completo).sort((a, b) => b.lastUnlock - a.lastUnlock);
+      const total = t.completados + t.acompletar;
       return `<section class="portada">
         <div class="portada-t"><h1>La Vitrina de Álvaro</h1>
-          <p>Un álbum de ${n(t.completados + t.acompletar)} juegos. Ya hay ${n(t.completados)} pegados y ${n(t.logros)} logros conseguidos en ${n(t.horas)} horas.</p></div>
-        ${recientes.length ? `<div class="sobre"><h2>Recién salidos del sobre</h2><div class="sobre-c">${recientes.slice(0, 6).map((r) => `<a class="mini" href="#/juego/${r.appid}">
-          <img src="${esc(r.icon)}" alt=""><b>${esc(r.name)}</b><small>${esc(r.game)}</small></a>`).join('')}</div><a class="hint" href="#/actividad">Ver toda la actividad</a></div>` : ''}
-      </section>`;
+          <p>${n(t.logros)} logros en ${n(t.horas)} horas de juego, pegados uno a uno.</p>
+          <div class="llenado" role="img" aria-label="${brillantes.length} de ${total} juegos al 100 %"><i style="width:${(brillantes.length / total) * 100}%"></i></div>
+          <p class="llenado-t"><b>${brillantes.length} de ${total}</b> juegos al 100 %</p></div>
+        <div class="abanico">${brillantes.slice(0, 3).map((g) => cromo(g, false).replaceAll('loading="lazy"', '')).join('')}</div>
+      </section>
+      ${recientes.length ? `<section class="sobre"><div class="section-head"><h2>Últimos logros</h2><a class="hint" href="#/actividad">Ver toda la actividad</a></div><div class="strip">${recientes.map(unlockItem).join('')}</div></section>` : ''}`;
+    },
+    // Los cromos brillantes se inclinan y reflejan la luz siguiendo el ratón
+    activar(app) {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const soltar = (el) => { el.classList.remove('viva'); ['--rx', '--ry'].forEach((v) => el.style.removeProperty(v)); };
+      app.addEventListener('pointermove', (e) => {
+        const el = e.pointerType === 'mouse' && e.target.closest('.brillante');
+        app.querySelectorAll('.viva').forEach((x) => { if (x !== el) soltar(x); });
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+        el.classList.add('viva');
+        el.style.setProperty('--mx', `${x * 100}%`); el.style.setProperty('--my', `${y * 100}%`);
+        el.style.setProperty('--ry', `${(x - 0.5) * 18}deg`); el.style.setProperty('--rx', `${(0.5 - y) * 14}deg`);
+      });
+      app.addEventListener('pointerleave', () => app.querySelectorAll('.viva').forEach(soltar));
     },
     nota: (key) => (key === 'acompletar' ? 'Cada cromo se colorea a medida que consigues sus logros' : ''),
     lista: (list, key, guias) => `<div class="cromos">${list.map((g) => cromo(g, guias.has(g.appid))).join('')}</div>`,

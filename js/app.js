@@ -484,6 +484,7 @@ function renderSync() {
     app.innerHTML = `<div class="empty" style="margin-top:60px">Aún no hay datos sincronizados.<br><small>${esc(e.message)}</small></div>`;
     return;
   }
+  TEMA?.activar?.(app);
   renderSync();
   setInterval(renderSync, 60000);
   route();
